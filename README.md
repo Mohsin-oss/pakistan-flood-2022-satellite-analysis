@@ -48,3 +48,4 @@ The Stage 1–5 and fixed-grid Stage 6–7 classifier implementations differ. Th
 No project-wide code license has been adopted in this package. The owner should choose a license before public reuse is encouraged. UNOSAT and satellite products retain their source terms. Review redistribution terms before adding third-party source or derived geospatial data to a public repository.
 
 This repository contains the verified Stage 9 package. Automated checks cover script syntax, the configured study area, recovery arithmetic and the included result summaries. Full cloud and fresh-environment reproduction retain the limitations recorded in [validation status](docs/validation.json).
+

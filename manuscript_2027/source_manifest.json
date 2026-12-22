@@ -1,0 +1,94 @@
+{
+  "data/terrain.csv": {
+    "source": "paper_journal/phase_j2/j2_2_checkpoint_03_scenarios/run_01/results.csv",
+    "sha256": "0c8e3afae7aa9ee65cba6dff925c8f2467d522de164f37438b6d18dd6fe08444"
+  },
+  "data/agreement.csv": {
+    "source": "paper_journal/phase_j2/j2_4_reference_agreement/run_01/agreement.csv",
+    "sha256": "bfe225b94020c3c43312fd6ec1ce6388b8c0e0117f1620d43282e15a02c0da5e"
+  },
+  "data/mechanisms.csv": {
+    "source": "paper_journal/phase_j2/j2_4_reference_agreement/run_01/mechanism_fractions.csv",
+    "sha256": "24ed537a0b6c22d53e5709df63ecd72eda7cddc26e08876ad48acde548b91a38"
+  },
+  "data/attribution.csv": {
+    "source": "paper_journal/phase_j2/j2_3_spatial_attribution/run_01/attribution.csv",
+    "sha256": "e8c67a043a7335ea4f9ed738293b1dc550807e458bcbc9e99b8e99da68726e69"
+  },
+  "data/no_slope.csv": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/no_slope_run_03/results.csv",
+    "sha256": "b46f96fef2bdb6d0c3ca5e53d1554286dce9ee7f709d72613106c8a18629e665"
+  },
+  "data/sensitivity.csv": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/standardized_sensitivity.csv",
+    "sha256": "1c8d3f3000b952c4065d47a134d1de2c3236c1c9de9491f5ca7e7b548d76c0d8"
+  },
+  "data/distance.csv": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/distance_to_core_run_01/distance_bins.csv",
+    "sha256": "5bb313ad4e9af770e2cbf785dbc2806e677d734a2e55cfb2a71480c148050a81"
+  },
+  "figures/figure_1.jpg": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 1",
+    "sha256": "617d44907a6d9f7532d0eacc854490bdf4f69400af7f08d7b41569741f4ceafe"
+  },
+  "figures/figure_2.png": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 2",
+    "sha256": "c7df0f5127fbe55c89ac95ef4c1b2d97a15b6f9818ca176ee98076251ddcb518"
+  },
+  "figures/figure_3.jpg": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 3",
+    "sha256": "6407143dd533c50252ee9fee28f3f0f05a3ccd53496e4897a603609e164ff806"
+  },
+  "figures/figure_4.jpg": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 4",
+    "sha256": "8bafeaa036fa3373628571782d10ed8fb2e79939cd1914e7415e9d5b01b81573"
+  },
+  "figures/figure_5.png": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 5",
+    "sha256": "f587c9b4c3aa1ffaf99834ff7d7997a5b405498955d33a0118882ba751a0fdaa"
+  },
+  "figures/figure_A1.png": {
+    "source": "CCETC_2027_manuscript_v03_checked.docx embedded image 6",
+    "sha256": "50119480d65d717e299a9116e545d94c462137fa4b5c6cd642f440c713df9578"
+  },
+  "methods/patch_rule.py": {
+    "source": "paper_journal/phase_j2/j2_1_design/patch_rule.py",
+    "sha256": "c33a3f0a6c2ee057a83e698ee41ee81af2bffb0a32b8f0fe262062312b7990c1"
+  },
+  "methods/test_patch_rule.py": {
+    "source": "paper_journal/phase_j2/j2_1_design/test_patch_rule.py",
+    "sha256": "8e30a7e5d8382327239f09764814f106a753e3185c5a0bb41fa414911039851d"
+  },
+  "methods/test_bridge_design.py": {
+    "source": "paper_journal/phase_j2/j2_1_design/test_bridge_design.py",
+    "sha256": "28b74faca265c21a15c31d912f1c222f20e5cd35937bac4d1f57d4efa512a6b6"
+  },
+  "methods/reconstruct_control_v02.py": {
+    "source": "paper_journal/phase_j2/j2_2_checkpoint_02_control/reconstruct_control_v02.py",
+    "sha256": "142156bc73ce2b31a48d1ebcc8992e13d4f08109241d9c7750ff324e7c66640c"
+  },
+  "methods/generate_scenarios.py": {
+    "source": "paper_journal/phase_j2/j2_2_checkpoint_03_scenarios/generate_scenarios.py",
+    "sha256": "1b41c2fb9f62d7254cead90b905cff954a5b3d5ccdbb85e847370dd51d59e6c5"
+  },
+  "methods/attribute_changes.py": {
+    "source": "paper_journal/phase_j2/j2_3_spatial_attribution/attribute_changes.py",
+    "sha256": "5e2cb52128bc863ed264b1b32113e37f71eb4640e7b440495983e9c5ab5f425b"
+  },
+  "methods/compare.py": {
+    "source": "paper_journal/phase_j2/j2_4_reference_agreement/compare.py",
+    "sha256": "cc325039f95a7b89f1e8bc89dbe4ed482cb014d2e81b591cbbc5d386c6c0852f"
+  },
+  "methods/no_slope_local.py": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/no_slope_local.py",
+    "sha256": "26c51a5ede841ac3794e316a363ee4398065e8c4fd9afd5169a73c9f122d424d"
+  },
+  "methods/standardized_sensitivity.py": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/standardized_sensitivity.py",
+    "sha256": "00960d6d0db1f13f15a4ccf61e21b4621b05b045be786d60e0a6ffbbd15d8288"
+  },
+  "methods/distance_to_joint_core.py": {
+    "source": "paper_conference/phase 6 - claude critique revision/analysis/distance_to_joint_core.py",
+    "sha256": "c721debe3b32246c0685fc885120cba0a198b3259d4efd3d683e0beb367070ba"
+  }
+}

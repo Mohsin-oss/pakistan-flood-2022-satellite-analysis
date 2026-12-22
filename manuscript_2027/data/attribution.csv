@@ -1,0 +1,11 @@
+contrast,mechanism,cells,km2,percent_of_changed
+removed_at_3_vs_5,direct,2341033,936.4132,94.65917
+removed_at_3_vs_5,patch_split,121361,48.5444,4.90721
+removed_at_3_vs_5,patch_single_shrink,10724,4.2896,0.43362
+removed_at_3_vs_5,patch_mediated_total,132085,52.834,5.34083
+removed_at_3_vs_5,all_changes,2473118,989.2472,100.0
+added_at_7_vs_5,direct,403530,161.412,95.38408
+added_at_7_vs_5,patch_split,17179,6.8716,4.06067
+added_at_7_vs_5,patch_single_shrink,2349,0.9396,0.55524
+added_at_7_vs_5,patch_mediated_total,19528,7.8112,4.61592
+added_at_7_vs_5,all_changes,423058,169.2232,100.0
