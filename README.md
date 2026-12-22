@@ -128,4 +128,6 @@ The 199 MB UNOSAT ZIP, source shapefiles, source GeoTIFF and derived spatial bin
 
 ## Licensing
 
+This repository contains the verified Stage 9 package. Automated checks cover script syntax, the configured study area, recovery arithmetic and the included result summaries. Full cloud and fresh-environment reproduction retain the limitations recorded in [validation status](docs/validation.json).
+
 A project-wide code license has not yet been adopted. UNOSAT and satellite products retain their source terms. Review redistribution terms before adding third-party source or derived geospatial data.

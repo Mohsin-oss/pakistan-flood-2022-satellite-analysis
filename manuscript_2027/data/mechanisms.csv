@@ -1,0 +1,7 @@
+contrast,mechanism,all_changed_mechanism_cells,assessed_mechanism_cells,reference_flood_cells,fraction_assessed_of_all_mechanism,fraction_flood_of_assessed_mechanism
+removed_at_3_vs_5,direct,2341033,1923799,1338213,0.8217735503942063,0.695609572517711
+removed_at_3_vs_5,patch_split,121361,93153,39491,0.767569482782772,0.4239369639195732
+removed_at_3_vs_5,patch_single_shrink,10724,7868,2055,0.7336814621409922,0.2611845449923742
+added_at_7_vs_5,direct,403530,331375,220902,0.8211904938914083,0.6666224066390042
+added_at_7_vs_5,patch_split,17179,13562,4913,0.7894522381977996,0.3622622032148651
+added_at_7_vs_5,patch_single_shrink,2349,1754,467,0.746700723712218,0.26624857468643104
