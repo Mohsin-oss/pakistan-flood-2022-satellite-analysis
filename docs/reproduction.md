@@ -56,3 +56,19 @@ The standard 20 m-grid area convention counts 400 m² per cell. It differs sligh
 `source_manifest.json` records the source file names and original hashes of copied artifacts. Portable paths, cache paths and rerun handling were adjusted in the packaged Python scripts. `SHA256SUMS.json` records the final package contents. `environment.json` records the actual local Python and library versions. `validation.json` records the packaging checks.
 
 The package omits failed and superseded whole-geometry repair attempts. It retains the tiled workflow that produced the reported Stage 6 figures. Local rerun success and arithmetic checks do not establish a fresh environment rerun or fresh cloud acquisition.
+## JBASE manuscript workflow
+
+For the August 2022 terrain experiment, use the archived prepared export
+`gee/jbase01_export.js`. Set `PROJECT_LABEL` to an authorized Earth Engine
+project, run the script and start its export tasks. The script exports the
+seven-band masks, eight-band diagnostics, scene inventory and configuration.
+The exact revision executed for the archived exports has not been established.
+The separate script 07 exports only the earlier flood and validity products.
+See [data definitions](../manuscript_2027/DATA.md) and the
+[local workflow](../manuscript_2027/README.md) for filenames and checks.
+
+For the aligned UNOSAT reference, the tiled repair and alignment procedure
+below describes the archived preparation. Check the resulting reference grid,
+band definitions and shared footprint against the manuscript control before
+using it with JBASE. A fresh cloud export or vector repair can differ at
+boundaries. The portable workflow stops if required counts or masks differ.

@@ -8,4 +8,6 @@ geotiff/
 *.gpkg
 *.tif
 *.tiff
+*.TIF
+*.TIFF
 .DS_Store

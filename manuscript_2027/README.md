@@ -1,40 +1,76 @@
-# CCETC 2027 August manuscript reproduction
+# CCETC 2027 manuscript reproducibility package
 
-This package accompanies the checked August 2022 Dadu–Qambar manuscript. The figures in `figures/` are the exact images embedded in the checked manuscript. The tables in `data/` retain the numerical precision of the frozen outputs. See `source_manifest.json` for their provenance and SHA-256 hashes.
+See [data and grid](DATA.md), [table definitions](data/DICTIONARY.md) and
+[reference preparation](../docs/reproduction.md). Large TIFF inputs are excluded.
+The archived tables and figures are the scientific record. The portable local
+workflow checks the frozen control and recomputes the terrain scenarios,
+attribution, agreement, no-slope comparison and distance summary.
 
-## Reproduce the summary calculations
+## Summary checks
 
-From this directory, using Python 3.11 or later:
-
-```sh
-python scripts/reproduce.py --output reproduced
-```
-
-This checks the terrain partitions, shared-domain confusion counts and scores, mechanism totals and the assessed no-slope additions. It writes `reproduced/summary.json`. The included summary check passed locally.
-
-For the supporting charts:
+From this directory, install `requirements.txt` in a clean Python environment.
 
 ```sh
-python -m pip install -r requirements.txt
-python scripts/plot_summaries.py
+python methods/test_patch_rule.py
+python methods/test_bridge_design.py
+python scripts/reproduce.py --output summary_run
+python scripts/plot_summaries.py --output summary_figures
+python scripts/verify_hashes.py
 ```
 
-The charts use the same source counts and definitions as the manuscript. Rendering and typography may differ from the embedded exports.
+Choose new output directories for each run. The patch tests use synthetic
+arrays. Earth Engine equivalence of the synthetic fixture requires its separate
+cloud export and is not established by the local tests.
 
-## Spatial processing
+## Spatial workflow
 
-The `methods/` directory preserves the study drivers for the synthetic patch checks, 5° control, 3° and 7° scenarios, attribution, reference agreement, no-slope comparison and distance calculation. These scripts were written for the original project directory layout. Their presence alone does not recreate the spatial rasters. The source manifest identifies the original project paths. Run them only after restoring the corresponding project layout and frozen inputs.
+1. Follow [reference preparation](../docs/reproduction.md) and the export
+   instructions in [DATA.md](DATA.md). Place the two JBASE rasters together in
+   an input directory and retain the aligned UNOSAT raster separately.
+   After the tiled UNOSAT repair, align its GeoPackage to the JBASE mask with
+   the following command from this directory.
 
-Required spatial inputs include JBASE01_R01_masks.tif, JBASE01_R01_diagnostics.tif, the aligned UNOSAT Product 3342 raster and the accepted J2 control and scenario outputs. They are large and are excluded from this package. The 5° control must pass full array comparison before interpreting alternatives. Preserve the original inputs and use fresh output directories. Refer to the repository's `docs/reproduction.md` for acquisition and alignment of the earlier Stage 6 inputs. JBASE01_R01 additionally requires the frozen J1 export and J1 grid and band conventions. A fresh Earth Engine export can differ in file bytes and must be checked against the archived control.
+```sh
+python scripts/align_jbase_reference.py --masks JBASE_MASKS --geometry REPAIRED_GEOPACKAGE --output NEW_LOCAL_REFERENCE
+```
+2. Run the command below, substituting your own paths. The output directory
+   must not already exist.
 
-## Interpretation
+```sh
+python scripts/spatial_workflow.py --data INPUT_DIRECTORY --reference ALIGNED_REFERENCE --output NEW_OUTPUT_DIRECTORY
+```
 
-The 20 m grid uses EPSG:32642. Slope exclusion precedes eight connected patch cleanup with a minimum of 25 cells. The 5° map contains 8,851.8960 km² on 24,420.3296 km² of paired-valid observations. Reference comparison uses 16,496.0248 km². UNOSAT observed 27 August and Sentinel-2 used 29 and 31 August. Agreement with this partial, earlier reference does not establish accuracy.
+Add `--strict-hash` to require byte identity with the frozen inputs. Without
+it, grid, band, full-array 5° control, partition, count, reference and distance
+checks remain mandatory. A fresh export may differ in file bytes. If a check
+fails, retain the run record and investigate before interpreting alternatives.
+The workflow writes tables and a run record and does not write TIFFs.
+Full-grid processing and distance transforms require substantial RAM.
 
-The historical Stage 7 control is 8,852.0372 km². Its 0.1412 km² difference from the fixed-grid control remains unresolved. The historical sensitivity screen uses its own controls. The no-slope scenario was reconstructed locally from frozen candidates. Exact cloud equivalence for the alternative slope scenarios remains unverified. Original Otsu calibration histograms were unavailable.
+To rebuild the map panels, supply a context GeoJSON with a NAME_1 field and run
+the following command. Context boundaries are for display only.
 
-## Figure guide
+```sh
+python scripts/plot_maps.py --data INPUT_DIRECTORY --reference ALIGNED_REFERENCE --context CONTEXT_GEOJSON --output NEW_FIGURE_DIRECTORY
+```
 
-Figure 1 shows geographic context and valid domains. Figure 2 is a workflow diagram. Figure 3 shows shared reference agreement. Figure 4 aggregates changed cells into 1 km squares for display. Figure 5 separates assessment coverage from flood-labelled shares. Figure A1 shows interval-scaled historical responses. The original figure images are provided for exact comparison. Rebuilding spatial maps requires the excluded rasters and contextual boundary data. The older repository figures use a different layout.
+For attribution display, use the spatial workflow's aggregate file.
 
-Third party satellite and reference data retain their source terms. Check those terms before redistribution. The manuscript itself and large source rasters are excluded.
+```sh
+python scripts/plot_attribution.py --aggregates NEW_OUTPUT_DIRECTORY/attribution_display.npz --output NEW_FIGURE_DIRECTORY
+```
+
+Figure 4 aggregates changed cells to 1 km squares for display. Scientific
+counts use the original 20 m cells. The archived attribution rasters can also
+be supplied with `--rasters` for comparison.
+
+## Interpretation and provenance
+
+UNOSAT observed 27 August and Sentinel-2 used 29 and 31 August 2022. Agreement
+on the partial shared area does not establish accuracy. The historical
+one-at-a-time screen has a separate control of 8,852.0372 km², differing by
+0.1412 km² from the fixed-grid control. The discrepancy remains unresolved.
+The exact cloud revision used for the archived JBASE exports is unverified.
+The archived thresholds were retained; original calibration histograms were
+unavailable. Source hashes and packaging changes are recorded in
+`source_manifest.json`. Third-party data retain their source terms.

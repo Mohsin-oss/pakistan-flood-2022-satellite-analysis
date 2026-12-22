@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "method": "Euclidean cell-centre distance from assessed Sentinel-2-only cells to the nearest joint flood label",
+  "grid_spacing_m": 20,
+  "shared_cells": 41240062,
+  "assessed_sentinel2_only_cells": 5279646,
+  "median_m": 60.0,
+  "p90_m": 260.0,
+  "distance_bin_counts_verified": true,
+  "input_sha256": {
+    "JBASE01_R01_masks.tif": "6b8ea611802b354ab60b26a99ec168a48628623b0e8792db62401c916d6bc28f",
+    "JBASE01_R01_diagnostics.tif": "cbb802b33dc8ae455fa6d2c5a3f6db673f1b43e075023c20d84ffd7c8089c826",
+    "unosat3342_on_sentinel2_grid.tif": "feb95617a70176f6c0bd3334670a59023ce15b7387ae62d91f503d278a8f5a0c"
+  },
+  "workflow_sha256": "a2255d297c09010fbfecd8f746393652c6e27a84bbc1cbdf3e9ce6481d06531e",
+  "environment": {
+    "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2",
+    "pyproj": "3.8.0"
+  },
+  "limitations": "Distance describes proximity and cannot establish water arrival time or accuracy."
+}

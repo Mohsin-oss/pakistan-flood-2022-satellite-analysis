@@ -1,5 +1,7 @@
 # Pakistan floods · From inundation to recovery
 
+**Conference manuscript (CCETC 2027):** figures, tables and workflow are in [manuscript_2027](manuscript_2027/README.md).
+
 **Satellite flood mapping, reference agreement and June 2023 recovery in the Dadu–Qambar study area, Sindh.**
 
 [![Checks](https://github.com/Mohsin-oss/pakistan-flood-2022-satellite-analysis/actions/workflows/checks.yml/badge.svg)](https://github.com/Mohsin-oss/pakistan-flood-2022-satellite-analysis/actions/workflows/checks.yml)
