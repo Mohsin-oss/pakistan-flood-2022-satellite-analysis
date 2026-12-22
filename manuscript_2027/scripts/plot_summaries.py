@@ -1,11 +1,14 @@
 """Plot the manuscript's reference fractions and distance distribution."""
 import csv
+import argparse
 from pathlib import Path
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parents[1]
-output = root / "reproduced"
-output.mkdir(exist_ok=True)
+parser = argparse.ArgumentParser()
+parser.add_argument("--output", type=Path, required=True)
+output = parser.parse_args().output
+output.mkdir(parents=True, exist_ok=False)
 
 def read(name):
     with (root / "data" / name).open(encoding="utf-8-sig", newline="") as f:

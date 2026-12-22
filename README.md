@@ -1,5 +1,8 @@
 # Pakistan 2022 flood satellite analysis
 
+The conference manuscript's figures, tables and reproducible local workflow
+are documented in [manuscript_2027](manuscript_2027/README.md).
+
 Sentinel-2 flood classification, June 2023 recovery assessment, comparison with UNOSAT Product 3342, and five parameter sensitivity tests.
 
 ## Verified findings

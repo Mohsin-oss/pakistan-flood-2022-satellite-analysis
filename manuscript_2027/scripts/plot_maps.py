@@ -1,11 +1,14 @@
 """Rebuild manuscript Figures 1 and 3 from frozen aligned rasters. Display only uses nearest-neighbour resampling."""
 from pathlib import Path
 import os, json, argparse
-OUT=Path(__file__).resolve().parents[1]/reproduced
-OUT.mkdir(exist_ok=True)
 parser=argparse.ArgumentParser()
-parser.add_argument("--project-root",type=Path,required=True)
-ROOT=parser.parse_args().project_root.resolve()
+parser.add_argument("--data",type=Path,required=True,help="Directory containing JBASE01_R01_masks.tif")
+parser.add_argument("--reference",type=Path,required=True,help="Aligned UNOSAT raster")
+parser.add_argument("--context",type=Path,required=True,help="Context boundary GeoJSON")
+parser.add_argument("--output",type=Path,required=True,help="New figure directory")
+args=parser.parse_args()
+OUT=args.output
+OUT.mkdir(parents=True,exist_ok=False)
 os.environ['MPLCONFIGDIR']=str(OUT/'mplcache')
 import numpy as np
 import rasterio
@@ -19,8 +22,8 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 from matplotlib.ticker import FuncFormatter
 plt.rcParams.update({'font.size':9,'axes.titlesize':10,'axes.labelsize':8,'xtick.labelsize':8,'ytick.labelsize':8,'pdf.fonttype':42})
-S=ROOT/'geotiff/stage6_2_s2_aug2022_flood_valid_20m.tif'
-R=ROOT/'outputs/stage6_2_alignment/unosat3342_on_sentinel2_grid.tif'
+S=args.data/'JBASE01_R01_masks.tif'
+R=args.reference
 with rasterio.open(S) as s, rasterio.open(R) as r:
  assert s.crs==r.crs and s.transform==r.transform and s.shape==r.shape and s.crs.to_epsg()==32642
  shape=(1600,round(s.width*1600/s.height))
@@ -36,7 +39,7 @@ with rasterio.open(S) as s, rasterio.open(R) as r:
     block=ds.read(window=Window(0,start,ds.width,end-start))
     out[:,ids,:]=block[:,rows[ids]-start,:][:,:,cols]
   return out
- f,v=sample(s)
+ f,v=sample(s)[:2]
  u,a,h=sample(r)
  extent=[s.bounds.left,s.bounds.right,s.bounds.bottom,s.bounds.top]
 ao=a!=255
@@ -57,7 +60,7 @@ def save(fig,name):
  fig.savefig(OUT/(name+'.png'),dpi=400,facecolor='white')
  fig.savefig(OUT/(name+'.pdf'),facecolor='white')
  plt.close(fig)
-ctx=json.loads((ROOT/'work/a4_context_pak_adm1.json').read_text())
+ctx=json.loads(args.context.read_text(encoding='utf8'))
 for ft in ctx['features']:
  g=ft['geometry']; multi=g['type']=='MultiPolygon'
  polys=g['coordinates'] if multi else [g['coordinates']]
